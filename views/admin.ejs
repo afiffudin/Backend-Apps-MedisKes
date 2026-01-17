@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin SIMRS - Input Data</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #0f2027; color: white; padding: 40px; }
+        .card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; margin-bottom: 20px; }
+        .form-control, .form-select { background: rgba(0,0,0,0.2); color: white; border: 1px solid rgba(255,255,255,0.1); }
+        .form-control:focus { background: rgba(0,0,0,0.3); color: white; border-color: #00ffff; box-shadow: none; }
+        label { color: #00ffff; font-weight: bold; font-size: 0.9rem; }
+        .btn-cyan { background: #00ffff; color: black; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="mb-4">Panel Manajemen Tenaga Medis</h2>
+        
+        <div class="row">
+            <div class="col-md-5">
+                <div class="card p-4">
+                    <h5>Tambah Tenaga Medis</h5>
+                    <form action="/admin/add-doctor" method="POST">
+                        <div class="mb-3">
+                            <label>Nama Lengkap</label>
+                            <input type="text" name="name" class="form-control" placeholder="dr. Nama Lengkap, Sp.X" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Poliklinik & Spesialisasi</label>
+                            <input type="text" name="specialization" class="form-control" placeholder="Poli Anak / Spesialis Anak" required>
+                        </div>
+                        <div class="mb-3">
+                            <label>Warna Aksen UI (Hex)</label>
+                            <input type="color" name="accent_color" class="form-control form-control-color" value="#00ffff">
+                        </div>
+                        <button type="submit" class="btn btn-cyan w-100">SIMPAN DOKTER</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card p-4">
+                    <h5>Input Jadwal Praktek</h5>
+                    <form action="/admin/add-schedule" method="POST">
+                        <div class="mb-3">
+                            <label>Pilih Dokter</label>
+                            <select name="doctorId" class="form-select" required>
+                                <% doctors.forEach(doc => { %>
+                                    <option value="<%= doc.id %>"><%= doc.name %> (<%= doc.specialization %>)</option>
+                                <% }) %>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Tanggal</label>
+                                <input type="date" name="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Status</label>
+                                <input type="text" name="status" class="form-control" value="Praktek">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Jam Mulai</label>
+                                <input type="time" name="start_time" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Jam Selesai</label>
+                                <input type="time" name="end_time" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-cyan w-100">TAMBAH JADWAL</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
